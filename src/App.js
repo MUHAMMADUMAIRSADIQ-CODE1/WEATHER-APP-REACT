@@ -25,9 +25,13 @@ function App() {
         )
           .then(res => res.json())
           .then(result => {
-
-            setWeatherData([result]);
-            setCityData([result.name.toLowerCase()]);
+            if (result.cod === 200) {
+              setWeatherData([result]);
+              toast.success("Current location weather loaded");
+              setCityData([result.name.toLowerCase()]);
+            } else {
+              toast.error("Weather load nahi ho saka");
+            }
           });
       },
       () => toast.error("Location allow nahi ki")
