@@ -11,6 +11,29 @@ function App() {
   let [cityData, setCityData] = useState([]);
   let [status, setStatus] = useState("");
   useEffect(() => {
+    if (!navigator.geolocation) {
+      toast.error("Geolocation supported nahi");
+      return;
+    }
+
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        const { latitude, longitude } = pos.coords;
+
+        fetch(
+          `https://api.openweathermap.org/data/2.5/weather?lat=${latitude}&lon=${longitude}&appid=e50b7d004a366be73c30684487b8c89d&units=metric`
+        )
+          .then(res => res.json())
+          .then(result => {
+
+            setWeatherData([result]);
+            setCityData([result.name.toLowerCase()]);
+          });
+      },
+      () => toast.error("Location allow nahi ki")
+    );
+  }, []);
+  useEffect(() => {
     if (showCity === "") return;
     fetch(`https://api.openweathermap.org/data/2.5/weather?q=${showCity}&appid=e50b7d004a366be73c30684487b8c89d&units=metric`).then((res) =>
       res.json()).then((data) => {
