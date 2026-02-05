@@ -98,7 +98,6 @@
 /* ===== Single Weather Card ===== */
 .weather-card-ui {
   width: 40%;
-  background: linear-gradient(135deg, #4facfe, #00f2fe);
   color: white;
   padding: 16px;
   border-radius: 14px;
@@ -125,6 +124,7 @@
 .weather-card-ui .status {
   text-transform: capitalize;
   opacity: 0.9;
+  color: #485460;
 }
 
 /* ===== DETAILS (UPDATED PART) ===== */
@@ -156,4 +156,109 @@
   .weather-card-ui .details {
     grid-template-columns: 1fr;
   }
+}
+
+/* ===== BASE CARD STYLE ===== */
+.weather-card-ui {
+  padding: 20px;
+  border-radius: 16px;
+  color: #fff;
+  min-width: 220px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  transition: transform 0.3s ease;
+}
+
+.weather-card-ui:hover {
+  transform: translateY(-5px);
+}
+
+/* ===== CLEAR ===== */
+.weather-clear {
+  background: linear-gradient(135deg, #fbc531, #f5a623);
+}
+
+/* ===== CLOUDS ===== */
+.weather-clouds {
+  background: linear-gradient(135deg, #7f8fa6, #57606f);
+}
+
+/* ===== RAIN ===== */
+.weather-rain {
+  background: linear-gradient(135deg, #4b7bec, #3867d6);
+}
+
+/* ===== DRIZZLE ===== */
+.weather-drizzle {
+  background: linear-gradient(135deg, #74b9ff, #0984e3);
+}
+
+/* ===== THUNDERSTORM ===== */
+.weather-thunderstorm {
+  background: linear-gradient(135deg, #2d3436, #0c2461);
+}
+
+/* ===== SNOW ===== */
+.weather-snow {
+  background: linear-gradient(135deg, #ecf0f1, #dff9fb);
+  color: #2f3640;
+}
+
+/* ===== ATMOSPHERE ===== */
+.weather-haze {
+  background: linear-gradient(135deg, #b2bec3, #636e72);
+}
+
+.weather-mist {
+  background: linear-gradient(135deg, #dfe6e9, #b2bec3);
+}
+
+.weather-fog {
+  background: linear-gradient(135deg, #a4b0be, #747d8c);
+}
+
+.weather-smoke {
+  background: linear-gradient(135deg, #636e72, #2d3436);
+}
+
+.weather-dust {
+  background: linear-gradient(135deg, #d2b48c, #a0522d);
+}
+
+.weather-sand {
+  background: linear-gradient(135deg, #eccc68, #ccae62);
+}
+
+.weather-ash {
+  background: linear-gradient(135deg, #57606f, #2f3542);
+}
+
+.weather-squall {
+  background: linear-gradient(135deg, #485460, #1e272e);
+}
+
+.weather-tornado {
+  background: linear-gradient(135deg, #2d3436, #000000);
+}
+
+/* ===== TEXT STYLES ===== */
+.weather-card-ui .city {
+  font-size: 1.4rem;
+  font-weight: bold;
+}
+
+.weather-card-ui .temp {
+  font-size: 2.5rem;
+  margin: 10px 0;
+}
+
+.weather-card-ui .status {
+  text-transform: capitalize;
+  opacity: 0.9;
+}
+
+.weather-card-ui .details {
+  margin-top: 12px;
+  display: grid;
+  gap: 6px;
+  font-size: 0.9rem;
 }
