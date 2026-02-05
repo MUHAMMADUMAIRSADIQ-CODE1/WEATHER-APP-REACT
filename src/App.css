@@ -1,38 +1,159 @@
-.App {
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+.app {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #74ebd5, #9face6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.weather-card {
+  background: white;
+  min-width: 320px;
+  padding: 25px;
+  border-radius: 15px;
+  text-align: center;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+.title {
+  font-size: 26px;
+  margin-bottom: 5px;
+}
+
+.subtitle {
+  font-size: 14px;
+  color: gray;
+  margin-bottom: 20px;
+}
+
+.search-box {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 25px;
+}
+
+.city-input {
+  flex: 1;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  outline: none;
+}
+
+.city-input:focus {
+  border-color: #6c63ff;
+}
+
+.search-btn {
+  padding: 8px 14px;
+  border: none;
+  border-radius: 8px;
+  background: #6c63ff;
+  color: white;
+  cursor: pointer;
+}
+
+.search-btn:hover {
+  background: #554eea;
+}
+
+.result {
+  margin-top: 10px;
+}
+
+.city-name {
+  font-size: 22px;
+  margin-bottom: 10px;
+}
+
+.temperature {
+  font-size: 32px;
+  margin-bottom: 10px;
+  font-weight: bold;
+}
+
+.status {
+  font-size: 14px;
+  color: gray;
+}
+
+/* ===== Cards Wrapper ===== */
+.wrapper {
+  width: 100%;
+  height: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 20px;
+  justify-content: center;
+}
+
+/* ===== Single Weather Card ===== */
+.weather-card-ui {
+  width: 40%;
+  background: linear-gradient(135deg, #4facfe, #00f2fe);
+  color: white;
+  padding: 16px;
+  border-radius: 14px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  font-family: sans-serif;
   text-align: center;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+/* City */
+.weather-card-ui .city {
+  margin: 0;
+  font-size: 20px;
+  font-weight: bold;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+/* Temp */
+.weather-card-ui .temp {
+  font-size: 36px;
+  margin: 10px 0;
+  font-weight: bold;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+/* Status */
+.weather-card-ui .status {
+  text-transform: capitalize;
+  opacity: 0.9;
+}
+
+/* ===== DETAILS (UPDATED PART) ===== */
+.weather-card-ui .details {
+  margin-top: 14px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px 14px;
+  font-size: 14px;
+  text-align: left;
+}
+
+.weather-card-ui .details span {
+  background: rgba(255, 255, 255, 0.18);
+  padding: 6px 8px;
+  border-radius: 8px;
   display: flex;
-  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  gap: 6px;
+  font-weight: 500;
 }
 
-.App-link {
-  color: #61dafb;
-}
-
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+/* ===== Responsive ===== */
+@media (max-width: 575px) {
+  .weather-card-ui {
+    width: 100%;
   }
-  to {
-    transform: rotate(360deg);
+
+  .weather-card-ui .details {
+    grid-template-columns: 1fr;
   }
 }
